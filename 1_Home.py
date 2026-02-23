@@ -5,10 +5,8 @@ import base64
 import footer
 
 
-#path = '/home/rafael/SP_Database/CoSPAD_repo/'
 
-df = pd.read_csv('CoSMPAD.csv')#.set_index('id')
-df = pd.read_csv('CoSMPAD.csv')#.set_index('id')
+df = pd.read_csv('CoSMPAD.csv')
 
 
 st.set_page_config(
@@ -18,15 +16,65 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-#st.title('CoMSPAD: A Comparative Microbial Secretory Preprotein Activity Database')
 
-#col1, col2, col3 = st.columns([0.2, 5, 0.2])
-st.image("Fig_1_Abstract.tif")  # Set width according to your preference
+st.image("Fig_1_Abstract.png")
 
 st.title("About")
-st.write("About CoSMPAD encompasses more than 20 types of experimental information previously reported for 50 proteins that were secreted using different signal peptides. CoSMPAD aims to serve as a reference for the recombinant protein research community, and can also be used to make predictive models by analysing the impact of different determinants on the expression of secreted proteins.")
 
+# Add CSS for justified text
+st.markdown(
+    """
+    <style>
+    .justify {
+        text-align: justify;
+        font-size: 18px;
+        line-height: 1.8;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
 
+st.markdown(
+    """
+    <div class="justify">
+    Protein transport across biological membranes is crucial for processes such as protein 
+    sorting and secretion. Signal peptides (SPs) direct proteins to the translocation 
+    machinery and influence their folding and synthesis rates. Efficient protein secretion 
+    is highly valuable for industrial applications, as it simplifies purification and 
+    reduces production costs. However, achieving high-yield secretion is complex, influenced 
+    by factors like vector choice, cultivation conditions, and codon usage, often requiring 
+    labor-intensive approaches such as SP mutagenesis or library screening.
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+
+st.markdown(
+    """
+    <div class="justify">
+    The Comparative Secretory Microbial Preprotein Activity Database (CoSMPAD) addresses 
+    these challenges by consolidating over 20 types of experimental data from secreted 
+    proteins and their corresponding SPs across 50 proteins. Each entry includes detailed 
+    sequence features, supporting the development of analytical and predictive models. 
+    CoSMPAD serves as a comprehensive reference for recombinant protein research and 
+    enables in-depth studies of protein secretion dynamics.
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+
+st.markdown(
+    """
+    <div class="justify">
+    For feature extraction and SP type predictive capabilities visit: 
+    <a href="https://github.com/Umorator/CoSMPAD_tools" target="_blank">
+    https://github.com/Umorator/CoSMPAD_tools
+    </a>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 #Species distribution -----------------------------------
 st.title('Statistics')
 
