@@ -122,5 +122,34 @@ fig4.update_traces(textposition='inside')
 
 col2.plotly_chart(fig4)
 
+# Prepare cultivation flask data for pie chart -------------------
+
+# Keep NR as its own category
+df['cultivation_flask'] = df['cultivation_flask'].fillna('NR')
+
+# Combine 'flasks' and 'shake flask' into one category
+df['cultivation_flask'] = df['cultivation_flask'].replace({'flasks': 'Shake Flask', 
+                                                           'shake flask': 'Shake Flask'})
+
+# Replace 'NR' with 'NR (Not Reported)' in the label
+df['cultivation_flask'] = df['cultivation_flask'].replace({'NR': 'NR (Not Reported)'})
+
+# Count the occurrences for the pie chart
+flask_counts = df['cultivation_flask'].value_counts().reset_index()
+flask_counts.columns = ['Cultivation Flask', 'Count']
+
+# Plot pie chart ---------------------------------------------------
+col1, col2, col3 = st.columns([0.3, 1, 0.3])
+
+fig = px.pie(
+    flask_counts,
+    names='Cultivation Flask',
+    values='Count',
+    title='Cultivation Flask Distribution'
+)
+fig.update_traces(textposition='inside', textinfo='percent+label')
+
+col2.plotly_chart(fig)
+
 footer.display_footer()
 
