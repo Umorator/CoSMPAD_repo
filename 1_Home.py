@@ -6,7 +6,7 @@ import footer
 
 
 
-df = pd.read_csv('CoSMPAD.csv')
+df = pd.read_csv('CoSMPAD_v3.csv')
 
 
 st.set_page_config(

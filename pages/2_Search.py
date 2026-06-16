@@ -41,7 +41,7 @@ def plot(df, column):
 
 
 # --- Load main dataset ---
-df = pd.read_csv('CoSMPAD.csv')
+df = pd.read_csv('CoSMPAD_v3.csv')
 
 modification_container = st.container()
 list_filters = ['Species', 'Host', 'Protein name', 'Promoter', 'SP name', 'Reference']
